@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Valentine ❤️</title>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+        position: absolute;
+        top: 20%;
+        color: white;
+        font-size: 2.5rem;
+        text-align: center;
+    }
+
+    .heart {
+        width: 80px;
+        height: 80px;
+        position: absolute;
+        background: red;
+        transform: rotate(-45deg);
+        transition: transform 0.1s ease;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        width: 80px;
+        height: 80px;
+        background: red;
+        border-radius: 50%;
+        position: absolute;
+    }
+
+    .heart::before {
+        top: -40px;
+        left: 0;
+    }
+
+    .heart::after {
+        left: 40px;
+        top: 0;
+    }
+</style>
+</head>
+<body>
+
+<h1>Will You Be My Valentine? 💖</h1>
+<div class="heart" id="heart"></div>
+
+<script>
+    const heart = document.getElementById("heart");
+
+    document.addEventListener("mousemove", (e) => {
+        const x = (e.clientX - window.innerWidth / 2) / 20;
+        const y = (e.clientY - window.innerHeight / 2) / 20;
+
+        heart.style.transform = 
+            `translate(${x}px, ${y}px) rotate(-45deg)`;
+    });
+</script>
+
+</body>
+</html>
