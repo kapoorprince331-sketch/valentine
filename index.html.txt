@@ -2,72 +2,118 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>For My Valentine ❤️</title>
+<title>Hi Nancy ❤️</title>
 <style>
-    body {
-        margin: 0;
-        height: 100vh;
-        background: linear-gradient(135deg, #ff758c, #ff7eb3);
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        overflow: hidden;
-        font-family: 'Arial', sans-serif;
-    }
+body {
+    margin: 0;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #ff5f6d, #ffc371);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
 
-    h1 {
-        position: absolute;
-        top: 20%;
-        color: white;
-        font-size: 2.5rem;
-        text-align: center;
-    }
+h1 {
+    color: white;
+    margin-bottom: 60px;
+    font-size: 2.5rem;
+}
 
-    .heart {
-        width: 80px;
-        height: 80px;
-        position: absolute;
-        background: red;
-        transform: rotate(-45deg);
-        transition: transform 0.1s ease;
-    }
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    position: absolute;
+    user-select: none;
+}
 
-    .heart::before,
-    .heart::after {
-        content: "";
-        width: 80px;
-        height: 80px;
-        background: red;
-        border-radius: 50%;
-        position: absolute;
-    }
+#yes {
+    background: #28a745;
+    color: white;
+    left: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    z-index: 10;
+}
 
-    .heart::before {
-        top: -40px;
-        left: 0;
-    }
+#no {
+    background: #dc3545;
+    color: white;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none; /* unclickable */
+    transition: left 0.2s, top 0.2s; /* faster */
+    z-index: 10;
+}
 
-    .heart::after {
-        left: 40px;
-        top: 0;
-    }
+.final-message {
+    color: white;
+    font-size: 22px;
+    margin-top: 20px;
+}
 </style>
 </head>
 <body>
 
-<h1>Will You Be My Valentine? 💖</h1>
-<div class="heart" id="heart"></div>
+<h1>Hi Nancy, will you be my Valentine? 💖</h1>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 💔</button>
+
+<div id="message"></div>
 
 <script>
-    const heart = document.getElementById("heart");
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const messageDiv = document.getElementById("message");
 
-    document.addEventListener("mousemove", (e) => {
-        const x = (e.clientX - window.innerWidth / 2) / 20;
-        const y = (e.clientY - window.innerHeight / 2) / 20;
+// Initial center position
+let noX = window.innerWidth / 2;
+let noY = window.innerHeight / 2;
 
-        heart.style.transform = 
-            `translate(${x}px, ${y}px) rotate(-45deg)`;
-    });
+noBtn.style.left = noX + "px";
+noBtn.style.top = noY + "px";
+
+// Smooth, slightly faster NO button move
+document.addEventListener("mousemove", (e) => {
+    const distanceX = e.clientX - noX;
+    const distanceY = e.clientY - noY;
+    const distance = Math.sqrt(distanceX*distanceX + distanceY*distanceY);
+
+    if(distance < 120){
+        // bigger shift (-8 to +8 px)
+        noX += (Math.random() - 0.5) * 16;
+        noY += (Math.random() - 0.5) * 16;
+
+        // Clamp inside screen
+        const padding = 10;
+        const btnWidth = noBtn.offsetWidth;
+        const btnHeight = noBtn.offsetHeight;
+
+        noX = Math.max(padding, Math.min(window.innerWidth - btnWidth - padding, noX));
+        noY = Math.max(padding, Math.min(window.innerHeight - btnHeight - padding, noY));
+
+        noBtn.style.left = noX + "px";
+        noBtn.style.top = noY + "px";
+    }
+});
+
+// YES click → final message
+yesBtn.addEventListener("click", () => {
+    document.querySelector('h1').innerText = "Yaaay! ❤️🥰";
+    messageDiv.innerText = "I love you my sweet baby 💖";
+    messageDiv.className = "final-message";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+});
 </script>
 
 </body>
